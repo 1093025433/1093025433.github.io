@@ -90,3 +90,26 @@ html[data-theme="dark"] #web_bg:before {
   border-radius: 14px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
 }
+
+/* =========================================================
+   手机端：去掉内容卡片的深色底，露出全站背景
+   只在 ≤768px 生效，桌面端不变
+   ========================================================= */
+
+@media (max-width: 768px) {
+  #content-inner.layout > div:first-child:not(.nc),
+  #recent-posts .recent-post-item,
+  #aside-content .card-widget,
+  #article-container .shuoshuo-item,
+  .layout .pagination > *:not(.space) {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #content-inner.layout > div:first-child:not(.nc):hover,
+  #recent-posts .recent-post-item:hover,
+  #aside-content .card-widget:hover,
+  .layout .pagination > *:not(.space):hover {
+    box-shadow: none !important;
+  }
+}
