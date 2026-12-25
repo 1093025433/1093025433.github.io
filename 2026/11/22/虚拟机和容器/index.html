@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>虚拟机和容器 | 豪鱼的学习日记</title><meta name="author" content="一条豪鱼"><meta name="copyright" content="一条豪鱼"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0D1117"><meta name="description" content="📝 前言虚拟机和容器的作用都一样：形成一个独立的运行环境。（在你的电脑系统上（如Windows）再运行一个系统），但相比于使用虚拟机，容器更快更轻。 本文章只讲新手为什么用，怎么用，不讲具体原理，尽量减少各专业术语 本文章分为两部分：Hyper-V 虚拟机和Docker容器，但主要介绍容器部分，虚拟机部分了解即可，对新手来说，真正高频有用的是Docker容器 Hyper-V 虚拟机Hyper-V">
+<meta property="og:type" content="website">
+<meta property="og:title" content="虚拟机和容器">
+<meta property="og:url" content="https://1093025433.github.io/2026/11/22/%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%92%8C%E5%AE%B9%E5%99%A8/index.html">
+<meta property="og:site_name" content="豪鱼的学习日记">
+<meta property="og:description" content="📝 前言虚拟机和容器的作用都一样：形成一个独立的运行环境。（在你的电脑系统上（如Windows）再运行一个系统），但相比于使用虚拟机，容器更快更轻。 本文章只讲新手为什么用，怎么用，不讲具体原理，尽量减少各专业术语 本文章分为两部分：Hyper-V 虚拟机和Docker容器，但主要介绍容器部分，虚拟机部分了解即可，对新手来说，真正高频有用的是Docker容器 Hyper-V 虚拟机Hyper-V">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1093025433.github.io/img/cover-3.jpg">
+<meta property="article:published_time" content="2026-11-22T04:05:38.000Z">
+<meta property="article:modified_time" content="2026-12-06T06:23:42.328Z">
+<meta property="article:author" content="一条豪鱼">
+<meta property="article:tag" content="教程,笔记">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1093025433.github.io/img/cover-3.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/touxiang.jpg"><link rel="canonical" href="https://1093025433.github.io/2026/11/22/%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%92%8C%E5%AE%B9%E5%99%A8/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0D1117')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#F4F7FC')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '虚拟机和容器',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'hexo'
+}</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/img/5y39p9_1920x1080.png);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/touxiang.jpg" onerror="this.onerror=null;this.src='/img/7866.png_300.png'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">3</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background-image: url(/img/5y39p9_1920x1080.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">豪鱼的学习日记</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">虚拟机和容器</h1></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="📝-前言"><a href="#📝-前言" class="headerlink" title="📝 前言"></a>📝 前言</h2><p><strong>虚拟机</strong>和<strong>容器</strong>的作用都一样：形成一个<strong>独立的</strong>运行环境。（在你的电脑系统上（如Windows）再运行一个系统），但相比于使用虚拟机，容器更快更轻。</p>
+<p>本文章只讲新手为什么用，怎么用，不讲具体原理，尽量减少各专业术语</p>
+<p>本文章分为两部分：<strong>Hyper-V 虚拟机</strong>和<strong>Docker容器</strong>，但主要介绍<strong>容器</strong>部分，<strong>虚拟机</strong>部分了解即可，对新手来说，真正高频有用的是<strong>Docker容器</strong></p>
+<h2 id="Hyper-V-虚拟机"><a href="#Hyper-V-虚拟机" class="headerlink" title="Hyper-V 虚拟机"></a>Hyper-V 虚拟机</h2><p><strong>Hyper-V</strong> 虚拟机（<strong>Windows 自带</strong>）于新手来说能快速上手理解，故介绍Hyper-V 虚拟机，除了 Hyper-V 还有很多第三方的虚拟机应用 ，这里就不多介绍了。</p>
+<p>虚拟机简单的理解，就是在你的电脑系统上（如Windows）再运行一个系统，（“<strong>运行在一个完全隔离环境中的完整计算机系统</strong>。”）相当于一个电脑上2个号，互不干扰。</p>
+<p>而Windows 自带的 hyper-v 虚拟机能够在你的 Windows 里面<strong>再运行一个 Windows</strong>，<del>你可能会认为在Windows 里面再运行一个 Windows，介不脱裤子放屁，多此一举吗，非也</del>，有了虚拟机你就可以在它上面干你想干的事情，<strong>而不会影响主系统</strong>。</p>
+<p>例如：</p>
+<ul>
+<li>生活中，下载网络上各种资源，病毒软件玩玩，体验各种电脑好玩的东西，都不用怕电脑坏了</li>
+<li>工作中，客户给你发了个文件格式，例如 WPS 文档，若平时用的是 Office ，再装个 WPS 是得不偿失了，就可以在虚拟机中安装 WPS 来处理文件，对主系统不会造成任何影响。因为整个虚拟机系统只是运行在主系统的一个文件里。</li>
+<li><del>反正玩坏了，删掉就行  虚拟机中毒歇菜了，把这个文件删掉就好。</del></li>
+</ul>
+<p>在本文<strong>虚拟机</strong>了解即可，主要介绍<strong>Docker容器</strong>。因此想尝试Hyper-V 虚拟机可以看这篇文章：<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/609626254">用电脑自带Hyper-V安装虚拟机（超详细版） - 知乎</a></p>
+<h2 id="Docker容器"><a href="#Docker容器" class="headerlink" title="Docker容器"></a>Docker容器</h2><h3 id="介绍："><a href="#介绍：" class="headerlink" title="介绍："></a>介绍：</h3><ul>
+<li>Docker 是一个容器工具，它能把你的项目+所有依赖环境<strong>打包成</strong>一个独立、可移植、<strong>一键运行的容器</strong>，彻底解决环境不一致、部署麻烦、软件冲突的问题。</li>
+<li>效果上和虚拟机差不多，但是Docker容器<strong>更快更轻</strong>，适合日常使用</li>
+</ul>
+<h3 id="Docker容器的下载（基于-Windows端）"><a href="#Docker容器的下载（基于-Windows端）" class="headerlink" title="Docker容器的下载（基于 Windows端）"></a>Docker容器的下载（基于 <strong>Windows</strong>端）</h3><p>在 <strong>Windows</strong>使用Docker容器需要装 WSL2 + Docker </p>
+<p>装 WSL2的<strong>原因</strong>：<strong>Docker 是 Linux 版本的工具</strong>，它需要 Linux 内核，Windows 上跑 Docker 的办法，就是在后台藏一个 Linux 给它用。</p>
+<p>1、WSL2的介绍及安装</p>
+<p>WSL2是适用于 Linux的 Windows 子系统(WSL）</p>
+<p>![2026-12-05 174315](D:\App\my_Blng\Blng\source_posts\图\2026-12-05 174315-1796464126284-1.png)</p>
+<p>2、Docker 的安装</p>
+<p><strong>① 打开管理员终端</strong></p>
+<p>按 <code>Win + X</code> → 点 <strong>「终端(管理员)」</strong>（或「Windows PowerShell(管理员)」）→ UAC 弹窗点「是」。</p>
+<p><strong>② 执行命令</strong></p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wsl <span class="literal">--install</span> <span class="comment">#命令会做三件事：启用「虚拟机平台」和「适用于 Linux 的 Windows 子系统」功能 → 下载安装 WSL2 内核 → 装一个 Ubuntu（Linux 操作系统）</span></span><br></pre></td></tr></table></figure>
+
+<p><del>ps：你要是闲的手动一个一个点也彳亍</del></p>
+<p><strong>③ 重启电脑</strong></p>
+<p>必须重启，重启才能使用</p>
+<p><strong>④ 重启后设置 Ubuntu</strong></p>
+<p>重启后一般会自动弹出一个 Ubuntu 窗口（没弹就点开始菜单里的 Ubuntu），让你设置：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Enter new UNIX username:  # 随便起，英文小写/数字（需字母开头），比如 yourname123</span><br><span class="line">New password:             # 设个密码，这里屏幕上不显示，要盲打</span><br><span class="line">Retype new password:      # 再输一遍</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>[!CAUTION]</p>
+<p>⚠️ <strong>输密码时屏幕上什么都不显示，这是正常的</strong>，不是卡住了，直接**<u>盲打</u>**然后回车。</p>
+</blockquote>
+<p><strong>⑤ 验证</strong>（可忽略）</p>
+<p>在powershell中输入命令</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wsl <span class="literal">--list</span> <span class="literal">--verbose</span> </span><br></pre></td></tr></table></figure>
+
+<p>看到类似这样就成功了：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">  NAME      STATE           VERSION</span><br><span class="line">* Ubuntu    Running         2</span><br></pre></td></tr></table></figure>
+
+<p>⚠️如果是 1，需要改成2：执行命令 <code>wsl --set-version Ubuntu 2</code>。</p>
+<h2 id="装-Docker-Desktop"><a href="#装-Docker-Desktop" class="headerlink" title="装 Docker Desktop"></a>装 Docker Desktop</h2><p>方式 ：<strong>官网</strong>下载</p>
+<ol>
+<li>打开 <a target="_blank" rel="noopener" href="https://www.docker.com/products/docker-desktop/">Docker Desktop官网</a></li>
+<li>点 <strong>Download for Windows</strong>（约 600MB，国内可能很慢）</li>
+<li>双击 <code>Docker Desktop Installer.exe</code></li>
+<li>安装向导里<strong>勾选「Use WSL 2 instead of Hyper-V」</strong>（如果不勾就是虚拟机模式）![屏幕截图 2026-12-06 131926](D:\App\my_Blng\Blng\source_posts\图\屏幕截图 2026-12-06 131926.png)</li>
+<li>装完重启一次</li>
+<li><strong>验证</strong>（可忽略）</li>
+</ol>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">docker <span class="literal">--version</span></span><br><span class="line">docker run hello<span class="literal">-world</span></span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="Docker容器的使用（基于-Windows端）"><a href="#Docker容器的使用（基于-Windows端）" class="headerlink" title="Docker容器的使用（基于 Windows端）"></a>Docker容器的使用（基于 <strong>Windows</strong>端）</h2><p><strong>装好的是 Docker “工具”<strong>后，就可以拉取</strong>镜像</strong>了，一般在github的项目上<strong>Docker版本的使用</strong>都直接给出命令了，只要装好 Docker，直接输入命令就能使用</p>
+<p>因此，我会讲各<strong>命令</strong>及专业术语的含义，以便了解（镜像容器拉取等）</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://1093025433.github.io">一条豪鱼</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://1093025433.github.io/2026/11/22/%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%92%8C%E5%AE%B9%E5%99%A8/">https://1093025433.github.io/2026/11/22/%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%92%8C%E5%AE%B9%E5%99%A8/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://1093025433.github.io" target="_blank">豪鱼的学习日记</a>！</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="/img/cover-3.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav id="pagination"><div class="pagination"></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/touxiang.jpg" onerror="this.onerror=null;this.src='/img/7866.png_300.png'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">一条豪鱼</div><div class="author-info-description">记录个人Windows折腾与学习笔记的地方</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">3</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/1093025433"><i class="fab fa-github"></i><span>「我的 GitHub」</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">这里记录我折腾 Windows 和 CMD 的笔记，欢迎交流</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/11/22/%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%92%8C%E5%AE%B9%E5%99%A8/" title="虚拟机和容器"><img src="/img/cover-3.jpg" onerror="this.onerror=null;this.src='/img/anime-404.jpg'" alt="虚拟机和容器"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/11/22/%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%92%8C%E5%AE%B9%E5%99%A8/" title="虚拟机和容器">虚拟机和容器</a><time datetime="2026-11-22T04:05:38.000Z" title="发表于 2026-11-22 12:05:38">2026-11-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/25/hexo%E5%8D%9A%E5%AE%A2%E5%BB%BA%E7%AB%8B/" title="hexo博客建立"><img src="/img/cover-2.jpg" onerror="this.onerror=null;this.src='/img/anime-404.jpg'" alt="hexo博客建立"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/10/25/hexo%E5%8D%9A%E5%AE%A2%E5%BB%BA%E7%AB%8B/" title="hexo博客建立">hexo博客建立</a><time datetime="2026-10-25T06:13:28.000Z" title="发表于 2026-10-25 14:13:28">2026-10-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/11/CMD%E5%B0%8F%E7%99%BD%E6%95%99%E7%A8%8B/" title="CMD小白教程"><img src="/img/cover-1.jpg" onerror="this.onerror=null;this.src='/img/anime-404.jpg'" alt="CMD小白教程"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/10/11/CMD%E5%B0%8F%E7%99%BD%E6%95%99%E7%A8%8B/" title="CMD小白教程">CMD小白教程</a><time datetime="2026-10-10T16:01:39.000Z" title="发表于 2026-10-11 00:01:39">2026-10-11</time></div></div></div></div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">3</div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-25T04:14:19.861Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By 一条豪鱼</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div><div class="footer_custom_text">保持好奇，慢慢折腾。</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div></div></body></html>
