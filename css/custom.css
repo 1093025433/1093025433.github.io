@@ -73,3 +73,20 @@ html[data-theme="dark"] #page-header:not(.not-top-img):before {
 html[data-theme="dark"] #web_bg:before {
   background-color: rgba(0, 0, 0, .35) !important;
 }
+
+/* =========================================================
+   加载遮罩：用 loading.webp 居中显示，直到图片加载完才滑开
+   ========================================================= */
+
+#loading-box .spinner-box .configure-border-1,
+#loading-box .spinner-box .configure-border-2,
+#loading-box .spinner-box .loading-word {
+  display: none;
+}
+
+#loading-box .spinner-box .loading-img {
+  width: min(300px, 60vw);
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+}
